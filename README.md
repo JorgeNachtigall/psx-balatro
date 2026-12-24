@@ -1,4 +1,4 @@
-# Balatro for the PlayStation 1 (unofficial)
+# The unofficial port of Balatro for the PlayStation 1
 
 A fan-made port of Balatro's gameplay to the original PlayStation, written in C++ with
 [PSYQo](https://github.com/grumpycoders/pcsx-redux/tree/main/src/mips/psyqo).
