@@ -16,11 +16,38 @@ You need:
 
 - your own copy of Balatro for PC, version 1.0.1o. The build checks parts of it and stops on a version it doesn't know;
 - `mipsel-none-elf-gcc`, and PSYQo from the [nugget](https://github.com/pcsx-redux/nugget) repository;
+- a C++20 compiler for your own computer, available as `c++` (Clang or GCC);
 - Python 3 (no extra packages) and `ffmpeg`;
 - [PCSX-Redux](https://github.com/grumpycoders/pcsx-redux). Besides running the game, the build
   uses it to run parts of your copy's Lua code, convert the sound and write the disc image.
 
-Unpack the game's files into `balatro-src/`, so that `balatro-src/game.lua` exists. Then:
+### 1. Unpack your copy of Balatro
+
+The game's files are a normal zip inside the game. Unpack them into a folder called `balatro-src/`, next to this file:
+
+- **Mac:** unzip `Balatro.app/Contents/Resources/Balatro.love`. With the Steam version:
+
+      unzip ~/Library/Application\ Support/Steam/steamapps/common/Balatro/Balatro.app/Contents/Resources/Balatro.love -d balatro-src
+
+- **Windows:** open `Balatro.exe` with 7-Zip (or similar tools) and extract everything into `balatro-src`. In Steam,
+  right-click the game, then Manage > Browse local files, to find it.
+
+When it's right, the folders look like this:
+
+    psx-balatro/            this repository
+    ├── README.md
+    ├── balatro-src/        your unpacked copy of Balatro (you create it)
+    │   ├── game.lua
+    │   ├── main.lua
+    │   ├── localization/
+    │   └── resources/      its art, fonts and sounds
+    ├── psx/                the port's code; run `make` here
+    ├── tools/              the converters, run by `make`
+    └── build/              everything the build makes (created by `make`)
+        ├── psx-port.bin    the disc image
+        └── psx-port.cue
+
+### 2. Build it
 
     cd psx
     make          # builds build/psx-port.bin and .cue
@@ -29,11 +56,11 @@ Unpack the game's files into `balatro-src/`, so that `balatro-src/game.lua` exis
 
 Paths that may differ on your machine:
 
-| What | How to set it |
-|---|---|
-| nugget | `make NUGGET=/path/to/nugget` |
-| PCSX-Redux | `PCSX_REDUX=/path/to/PCSX-Redux` |
-| Folder for the emulator's settings, used by `make run` | `REDUX_DIR=/path/to/folder` |
+| What | Where the build looks | How to change it |
+|---|---|---|
+| nugget | `~/projects/psxdev/third_party/nugget` | `make NUGGET=/path/to/nugget` |
+| PCSX-Redux | `~/psxdev-tools/PCSX-Redux.app/Contents/MacOS/PCSX-Redux` | `PCSX_REDUX=/path/to/PCSX-Redux make` |
+| The emulator's settings, used by `make run` | `~/projects/psxdev/.pcsx-redux` | `REDUX_DIR=/path/to/folder make run` |
 
 `tools/run.sh`, which `make run` uses, also expects a `~/projects/psxdev` folder. Change `BASE` in it if yours is
 somewhere else.
